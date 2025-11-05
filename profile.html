@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Perfil - Tela-Login</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCP338H12_WGZ0csx97mqCoZVt8vwbyZqI",
+      authDomain: "tela-login-e6571.firebaseapp.com",
+      projectId: "tela-login-e6571",
+      storageBucket: "tela-login-e6571.firebasestorage.app",
+      messagingSenderId: "22547584819",
+      appId: "1:22547584819:web:600f0c0beca5a1b8405046",
+      measurementId: "G-WYX92RWQDJ"
+    };
+
+    window.firebaseApp = initializeApp(firebaseConfig);
+    window.firebaseAnalytics = getAnalytics(window.firebaseApp);
+  </script>
+</head>
+<body>
+  <main class="container">
+    <h1>Perfil</h1>
+    <div class="card">
+      <p id="user-email">Carregando...</p>
+      <button id="btn-logout">Sair</button>
+    </div>
+  </main>
+
+  <script type="module">
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+
+    const auth = getAuth(window.firebaseApp);
+
+    const emailEl = document.getElementById('user-email');
+    const btnLogout = document.getElementById('btn-logout');
+
+    onAuthStateChanged(auth, user => {
+      if (!user) {
+        // não autenticado -> manda pro login
+        window.location.replace('index.html');
+        return;
+      }
+      // usuário autenticado
+      emailEl.textContent = `Logado como: ${user.email}`;
+    });
+
+    btnLogout.addEventListener('click', async () => {
+      await signOut(auth);
+      window.location.replace('index.html');
+    });
+  </script>
+</body>
+</html>
